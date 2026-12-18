@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "gpd-inverse-integral"
-version = "0.3.0"
-description = "Neural GPD inference with NLO forward interfaces and finite-spin constraints"
+version = "0.4.0"
+description = "Neural GPD inference with NLO QCD, forward distributions and spin observables"
 readme = "README.md"
 requires-python = ">=3.9"
 dependencies = ["numpy>=1.24,<3", "scipy>=1.10", "torch>=2.1"]

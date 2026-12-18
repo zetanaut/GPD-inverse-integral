@@ -3,3 +3,9 @@ analysis/data/** -text
 analysis/config/** -text
 analysis/checkpoints/** -text
 *.csv whitespace=cr-at-eol
+
+# Preserve byte-for-byte reproduction of archived inputs on all checkouts.
+prc_v8/** -text
+data/experimental/** -text
+research/GPD_three_stage_closure/closure/truths.py -text
+prc_v9/history/** -text

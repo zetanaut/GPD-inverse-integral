@@ -4017,8 +4017,8 @@
       "path": "research/GPD_NLO_completion_package/contracts/COMPLETION_RESET.md",
       "source": "GPD_NLO_completion_package/contracts/COMPLETION_RESET.md",
       "source_sha256": "f71776dcfd794ae4f3233eaf85df4c7c3f8e4e1da5e9a511279489e8993f1895",
-      "sha256": "f71776dcfd794ae4f3233eaf85df4c7c3f8e4e1da5e9a511279489e8993f1895",
-      "adaptation": false
+      "sha256": "17fed00c0c03785ac708a8213021f71fac85fd7b88e8c7ff6bdc78a6a5f61a8a",
+      "adaptation": true
     },
     {
       "path": "research/GPD_NLO_completion_package/contracts/inference_contract.json",

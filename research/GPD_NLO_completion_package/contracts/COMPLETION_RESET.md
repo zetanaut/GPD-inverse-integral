@@ -15,7 +15,7 @@ Complete the quantitative, explicitly qualified NLO analysis needed for the pape
 ## Critical path
 
 ### A. Close task 03: the NLO forward map
-Owner: scientific reviewer for diagnosis; Codex for specified implementation/validation batches.
+Owner: scientific reviewer for diagnosis.
 1. Reuse the saved pilot and source-keyed products. Follow evidence/NLO_RESUMPTION.md.
 2. Isolate continuous K0/K1 action, endpoint/crossover representation, kernel quadrature, evolution integration and CFF quadrature. Use an independent analytic-input action/reference, not the same interpolant twice.
 3. Establish a bounded pilot with a matrix-free/small-basis reference or a genuinely independent matched backend. Do not claim an untested backend works, turn a finite conformal subspace into unrestricted certification, or mask nonfinite values.

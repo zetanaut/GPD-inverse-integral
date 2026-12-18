@@ -1,0 +1,57 @@
+% Feature-wise linear modulation inside one residual block.
+% Run pdflatex FiLM_block.tex and place FiLM_block.pdf in figs/.
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath,bm}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{HTML}{162B3B}
+\definecolor{blue}{HTML}{185780}
+\definecolor{pale}{HTML}{EEF5FA}
+\definecolor{teal}{HTML}{00675D}
+\definecolor{greenfill}{HTML}{E3F4EF}
+\definecolor{rust}{HTML}{9F4218}
+\definecolor{paper}{HTML}{F5F7F8}
+\newcommand{\HH}{\operatorname{Re}\mathcal{H}}
+\newcommand{\blocktitle}[1]{{\sffamily\bfseries #1}}
+\begin{document}
+\begin{tikzpicture}[
+  x=1pt,y=-1pt, text=ink,
+  every node/.style={inner sep=0pt,outer sep=0pt,align=center,
+                    font=\fontsize{9}{10.8}\selectfont},
+  labeltext/.style={font=\sffamily\fontsize{9}{10}\selectfont},
+  block/.style={draw=ink!68,fill=paper,rounded corners=2pt,line width=.65pt,
+                minimum height=34pt,inner xsep=4pt},
+  net/.style={block,draw=blue,fill=pale,text=blue},
+  filmed/.style={block,draw=teal,fill=greenfill,text=teal,line width=1pt},
+  wire/.style={draw=ink,line width=.83pt,rounded corners=3pt},
+  flow/.style={wire,-{Stealth[length=4.5pt,width=4.2pt]},shorten >=1.2pt},
+  data/.style={flow,draw=rust},
+  update/.style={flow,draw=blue,dash pattern=on 4.2pt off 2.4pt},
+  junction/.style={circle,fill=ink,minimum size=3.2pt,inner sep=0pt}]
+\node (cond) at (24,31) {$\xi^2,\ t$};
+\node[net,minimum width=132pt,minimum height=22pt] (condnet) at (136,31)
+  {\blocktitle{Conditioning networks}};
+\node[anchor=west,text=teal] at (261,31)
+  {\sffamily Featurewise scales $1+\bm\gamma_\ell$ and shifts $\bm\beta_\ell$};
+\node (hin) at (20,72) {$\bm h_\ell(x)$};
+\node[net,minimum width=100pt] (lin) at (120,72)
+  {\blocktitle{Affine map}\\[2pt]$\bm v_\ell=A_\ell\bm h_\ell+\bm b_\ell$};
+\node[filmed,minimum width=116pt] (film) at (248,72)
+  {\blocktitle{FiLM}\\[2pt]$(1+\bm\gamma_\ell)\odot\bm v_\ell+\bm\beta_\ell$};
+\node[block,minimum width=76pt] (act) at (364,72)
+  {\blocktitle{Activation}\\[2pt]$\tfrac12\tanh(\,\cdot\,)$};
+\node[draw=ink,circle,line width=.85pt,minimum size=16pt] (add) at (433,72)
+  {\large $+$};
+\node (hout) at (481,72) {$\bm h_{\ell+1}(x)$};
+\draw[flow,draw=blue] ([xshift=5pt]cond.east)--(condnet.west);
+\draw[flow,draw=teal] (condnet.east)-|(film.north);
+\draw[flow] ([xshift=5pt]hin.east)--(lin.west);
+\draw[flow] (lin.east)--(film.west);
+\draw[flow] (film.east)--(act.west);
+\draw[flow] (act.east)--(add.west);
+\draw[flow] (add.east)--([xshift=-5pt]hout.west);
+\node[junction] (split) at (49,72) {};
+\draw[flow] (split.center)--(49,103)--(433,103)--(add.south);
+\node[labeltext,fill=white,inner xsep=6pt] at (248,103) {Residual connection};
+\end{tikzpicture}
+\end{document}

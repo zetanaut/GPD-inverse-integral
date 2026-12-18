@@ -1,12 +1,49 @@
-# Neural GPD reconstruction with NLO QCD
+# Proton GPDs from Compton amplitudes and spin data
 
-This repository reconstructs generalized parton distributions (GPDs) from Compton form factors (CFFs). A neural network represents quark and gluon fields at a reference scale; next-to-leading-order QCD evolution and hard coefficients connect those fields to the observed amplitudes. The analysis follows the reconstruction from exact-input closure to uncertain experimental inputs and complementary forward information.
+How much of a proton generalized parton distribution can be inferred when the quark momentum fraction is integrated out of the measured amplitude? We study that question using Jefferson Lab determinations of the real Compton form factor ℋ and spin measurements in deeply virtual Compton scattering.
 
-The repository includes the analysis scripts, all six current manuscript plots, their numerical inputs, and 54 saved model states. The figures and tables can be regenerated locally. Model evaluation also reproduces the closure field errors and experimental CFF predictions without retraining.
+[Reproduce the 11 paper figures and locate the seven tables](prc_v9/README.md) · [NLO model](docs/method.md) · [Spin analysis](prc_v8/spin/README.md)
+
+## Three stages of the extraction
+
+| Question | Where to start | Current figures |
+|---|---|---|
+| What can an inverse integral determine? | [Original neural inversion](GPD-H_pt.py) and [an analytic example of nonuniqueness](prc_v9/plots/lo_example.py) | 1 |
+| How well does the NLO reconstruction work with known inputs and real experimental amplitudes? | [Closure tests and real-amplitude fits](analysis/README.md) and [comparison at common kinematics](prc_v9/plots/matched_nlo.py) | 2–6 |
+| What do forward distributions and spin measurements add? | [Joint analysis](prc_v8/README.md), [comparison with helicity data](prc_v9/plots/cff_comparison.py) and [independent checks](prc_v8/checks/README.md) | 7–11 |
+
+At the Hall A setting in Fig. 8 the two NLO solutions reproduce the real amplitude within its quoted uncertainty. They give opposite signs for its imaginary part. The measured helicity difference tests the earlier solution under ℋ dominance. The joint solution includes two additional imaginary amplitudes. Table IV shows what changes when individual spin constraints are added at fixed forward prescription.
+
+## Reproduce the current paper
+
+Use Python 3.12 and pdfLaTeX with TikZ and standalone. The command below evaluates saved weights and both 32-draw ensembles on a CPU. It starts no training jobs.
+
+```sh
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r prc_v8/requirements.txt -r prc_v8/optional.txt
+python -B prc_v9/run.py
+```
+
+The command prints a new directory under `outputs/prc_v9/`. Open `PRC-v9-figures.pdf` for the plots in paper order, `index.csv` for each panel's inputs and `summary.json` for numerical comparisons and historical coverage. See the [reproduction guide](prc_v9/README.md) for the distinction between the 3.28% spread of the continued ensemble and the roughly 18% changes under two variations of the model.
+
+The [earlier eight-figure workflow](prc_v8/README.md) remains available with its original numbering. Its [separate refit procedure](prc_v8/README.md#fresh-downstream-fit) is optional. The earlier six-figure analysis follows below.
+
+## Citing the software
+
+For the spin analysis and the eleven figures, cite Dustin Keller, *GPD-inverse-integral: neural GPD inference with NLO QCD*, [version 0.4.0](https://github.com/zetanaut/GPD-inverse-integral/releases/tag/v0.4.0), Zenodo (2026), [doi:10.5281/zenodo.25395465](https://doi.org/10.5281/zenodo.25395465). Cite the [original measurements](THIRD_PARTY_NOTICES.md) when using the data.
+
+This release includes the numerical inputs, fitted states and replica ensembles for the eleven figures. The separate historical records for the full checks of Tables III and VII are available from the corresponding author upon reasonable request. The [table guide](prc_v9/README.md#historical-inputs) describes the checks available with and without those records.
+
+## Earlier v0.3.0 analysis
+
+The [original six-figure release](https://github.com/zetanaut/GPD-inverse-integral/releases/tag/v0.3.0) has its own [Zenodo DOI](https://doi.org/10.5281/zenodo.23839378).
+
+The following sections describe the six figures and 54 saved states from v0.3.0. Their figure numbers and real-only experimental results belong to that release. Use a separate Python environment for the older PyTorch workflow.
 
 [Reproduce the analysis](analysis/README.md) · [Figure gallery](docs/figures.md) · [Method](docs/method.md) · [Results](docs/results.md) · [Software guide](docs/software.md) · [Related work](docs/literature.md)
 
-## Start with the results
+### Reproduce the earlier results
 
 Use Python 3.9 or newer in a virtual environment. For tables and plots, only NumPy, pandas, and Matplotlib are needed:
 
@@ -30,7 +67,7 @@ python tools/verify_sources.py
 
 The [reproduction guide](analysis/README.md) explains each command, data format, metric, and validation level. Repeating an optimization campaign requires more than replaying its saved outputs; the [research workflow map](docs/workflows.md) identifies the relevant fit, scoring, and cluster scripts and their runtime dependencies.
 
-## Follow the scientific progression
+### Scientific progression in v0.3.0
 
 | Step | Question | Evidence and entry point |
 |---|---|---|
@@ -100,6 +137,8 @@ The 3,867-parameter FiLM network imposes quark/gluon parity and even skewness de
 
 | Location | Contents |
 |---|---|
+| [`prc_v9/`](prc_v9/README.md) | Current three-stage analysis, matched amplitudes and 11 paper figures |
+| [`prc_v8/`](prc_v8/README.md) | Eight-figure replay, spin measurements, saved states, refit driver and uncertainty studies |
 | [`analysis/`](analysis/README.md) | Runnable analysis, plotting, checkpoint replay, saved numerical inputs, and figure previews |
 | [`src/gpd_reh/`](src/gpd_reh) | FiLM fields, exact-coordinate NLO rows, input conventions, moment constraints, and residual derivatives |
 | [`src/gpd_tools/`](src/gpd_tools) | Solver, calibration, PDF-observation, truth-generator, and cache components |

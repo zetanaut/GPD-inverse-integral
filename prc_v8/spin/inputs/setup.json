@@ -1,0 +1,29 @@
+{
+  "t_mean": -0.363197,
+  "t_std": 0.22654909308690688,
+  "t_nodes": [
+    -1.3732,
+    -1.013925,
+    -0.65465,
+    -0.562765,
+    -0.47088,
+    -0.41694,
+    -0.363,
+    -0.3215,
+    -0.28,
+    -0.245,
+    -0.21,
+    -0.16,
+    -0.11
+  ],
+  "Q02_GeV2": 2.0,
+  "channels": [
+    "Sigma",
+    "T_rescaled",
+    "Hg=xg"
+  ],
+  "v7_model": "7be1a82d20f0aebaa919845b4c4970ce4376576d4484c11a1ea5722f0ae39662",
+  "source_DNN": "8d7274db9dd7e4fcc3ab84c0230701242274e42868f9c3e66e3d61a1a6838696",
+  "nlo_source_index": "b9f2294be750f5c3058f884e6a36e7163f0edc641ea6337973254d96b03688ac",
+  "sign": "CFFs and weights are in physical BMK convention. Ingestion used minus the source bank for both components once."
+}

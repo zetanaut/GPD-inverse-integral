@@ -1,0 +1,69 @@
+% Run pdflatex GPD_extraction.tex and place GPD_extraction.pdf in figs/.
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{HTML}{162B3B}
+\definecolor{blue}{HTML}{185780}
+\definecolor{pale}{HTML}{EEF5FA}
+\definecolor{teal}{HTML}{00675D}
+\definecolor{greenfill}{HTML}{E3F4EF}
+\definecolor{rust}{HTML}{9F4218}
+\definecolor{paper}{HTML}{F5F7F8}
+\newcommand{\blocktitle}[1]{{\sffamily\bfseries #1}}
+\begin{document}
+\begin{tikzpicture}[
+  x=1pt,y=-1pt,text=ink,
+  every node/.style={inner sep=0pt,outer sep=0pt,align=center,
+                     font=\fontsize{9}{11}\selectfont},
+  block/.style={draw=ink!68,fill=paper,rounded corners=2pt,line width=.65pt,
+                minimum height=35pt,inner xsep=4pt},
+  net/.style={block,draw=blue,fill=pale,text=blue},
+  result/.style={block,draw=teal,fill=greenfill,text=teal,line width=.9pt},
+  data/.style={block,draw=rust,fill=rust!4,text=rust,minimum width=153pt},
+  wire/.style={draw=ink,line width=.8pt,rounded corners=3pt},
+  flow/.style={wire,-{Stealth[length=4.5pt,width=4.2pt]},shorten >=1.2pt},
+  feedback/.style={wire,draw=blue,dash pattern=on 4.2pt off 2.4pt},
+  update/.style={feedback,-{Stealth[length=4.5pt,width=4.2pt]},shorten >=1.2pt},
+  junction/.style={circle,fill=ink,minimum size=3pt,inner sep=0pt}]
+% Only the FiLM and nuisance parameters are fitted.
+\node[block,minimum width=81pt] (pdf) at (40.5,21)
+  {\blocktitle{Forward limit}\\[2pt]GJR08 PDFs};
+\node[net,minimum width=81pt] (net) at (40.5,95)
+  {\blocktitle{FiLM network}\\[2pt]$\pm x,\ \xi^2,\ t$};
+\node[result,minimum width=83pt] (gpd) at (150,58)
+  {\blocktitle{GPDs at $Q_0^2$}\\[2pt]$\Sigma,\ T,\ H_g$};
+\node[text=teal] (extract) at (150,16)
+  {\blocktitle{Extracted GPD}\\[2pt]$H^{(+)}=\tfrac29(\Sigma+T)$};
+\node[block,minimum width=78pt] (qcd) at (247,58)
+  {\blocktitle{NLO evolution}\\[2pt]\blocktitle{and convolution}};
+\node[draw=ink,circle,line width=.8pt,minimum size=22pt] (cff) at (310,58) {$\mathcal H$};
+\node[net,minimum width=134pt,minimum height=29pt] (nuis) at (197.5,98.5)
+  {\blocktitle{Smooth nuisance CFFs}\\[1pt]$\operatorname{Im}\mathcal E$ and $\operatorname{Im}\widetilde{\mathcal H}$};
+\node[data] (unpol) at (434.5,21)
+  {\blocktitle{Unpolarized cross sections}\\[2pt]160 local estimates of $\operatorname{Re}\mathcal H$};
+\node[data,minimum height=46pt] (spin) at (434.5,90)
+  {\blocktitle{Spin measurements}\\[2pt]3291 helicity differences\\[1pt]110 asymmetry pairs $(A_{LU},A_{UL})$};
+% The GPDs determine the two components of a single complex CFF.
+\draw[wire] (pdf.east)--(94,21)--(94,95)--(net.east);
+\node[junction] (merge) at (94,58) {};
+\draw[flow] (merge.center)--(gpd.west);
+\draw[flow,draw=teal] (gpd.north)--([yshift=-3pt]extract.south);
+\draw[flow] (gpd.east)--(qcd.west);
+\draw[flow] (qcd.east)--(cff.west);
+\draw[flow] (cff.north)|-(unpol.west)
+  node[pos=.75,above=4pt] {$\operatorname{Re}\mathcal H$};
+\draw[flow] (cff.south)|-([yshift=9pt]spin.west)
+  node[pos=.75,above=4pt] {$\operatorname{Im}\mathcal H$};
+\draw[flow,draw=blue] (nuis.east)--([yshift=-8.5pt]spin.west);
+% Both groups of measurements enter one objective.
+\draw[feedback] (unpol.east)--(524,21)--(524,90);
+\draw[feedback] (spin.east)--(524,90);
+\node[junction,fill=blue] at (524,90) {};
+\node[junction,fill=blue] at (197.5,131) {};
+\draw[update] (524,90)--(524,131)--(40.5,131)--(net.south);
+\draw[update] (197.5,131)--(nuis.south);
+\node[fill=white,text=blue,inner xsep=6pt] at (356,131)
+  {\sffamily Joint fit of the GPDs and nuisance CFFs};
+\end{tikzpicture}
+\end{document}

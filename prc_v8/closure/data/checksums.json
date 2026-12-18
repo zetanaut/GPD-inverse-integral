@@ -1,0 +1,10 @@
+{
+  "Z1_noise.npz": "ff489d0b2774042f86aafebfa6c04e2c2425047e8a86eedf78a2dba17974858b",
+  "exp_Re_exact_Z1.npz": "001690b6ff9783865819e9b9f35f15c8ba3acfedb86cf83189668c537ac36ab7",
+  "exp_Re_half_Z1_s31.npz": "5367ca3ad0d22ee3811afac84a741e9943a0143cc834570c773804215cc5ab7a",
+  "exp_Re_noisy_Z1.npz": "abe246d52b2e380d6c7986b52ff3e32adf0e87d9da3f7c4793f472aa8348863c",
+  "final_predictions.npz": "482bec91a24fe8778b212dfc6b7aec14c3c676357ff01c0c24eb20b478317180",
+  "ideal_L0_Z1.npz": "b83b0584ff3da362f2867f72ae8adb5fe8e92e07ff31779356dda411f8ba8b30",
+  "reference.json": "474d5ce4327d1f4d27ed99043886a87f1fc11741f7485ff9320da861499d60fd",
+  "scale_rows.npz": "97008cfc0ad9d1c90dcd9c39a6d3c781bbec2476e25d4a96c210788a8ac33c1d"
+}

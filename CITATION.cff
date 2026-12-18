@@ -1,11 +1,13 @@
 cff-version: 1.2.0
-message: "Please cite the associated manuscript and identify the repository commit and analysis snapshot used."
+message: "Cite this version for the spin analysis and eleven-figure reproduction, along with the associated manuscript and experimental sources."
 title: "GPD-inverse-integral: neural GPD inference with NLO QCD"
 authors:
   - family-names: Keller
     given-names: Dustin
-version: 0.3.0
-date-released: 2026-10-31
+    affiliation: University of Virginia
+version: 0.4.0
+date-released: 2026-12-18
+doi: "10.5281/zenodo.25395465"
 url: "https://github.com/zetanaut/GPD-inverse-integral"
 repository-code: "https://github.com/zetanaut/GPD-inverse-integral"
 identifiers:
